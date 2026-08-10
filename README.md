@@ -1,59 +1,54 @@
-# InventoryManager
+# Inventory Manager
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
+## Setup
 
-## Development server
+### 1. Download the Repository
+ Install dependencies
+ ```bash
+npm install
+```
+### 2. Create Environment Variables
 
-To start a local development server, run:
+Create a `.env` file in the project root.
+
+Add:
+
+```env
+API_KEY=your_api_key
+COLLECTION_NAME=your_collection_name
+PORT=3000
+```
+
+Replace the example values with your RESTful API credentials.
+
+### 3. Start the Backend
+
+```bash
+npx tsx backend/server.ts
+```
+
+The backend runs on:
+
+```text
+http://localhost:3000
+```
+
+### 4. Start Angular
+
+Open another terminal and run:
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The Angular application runs on:
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```text
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Open the Angular address in your browser to use the application.
 
-```bash
-ng generate --help
-```
+### 5. Use the manager
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+ You can view objects, add new ones, edit them, delete them, or save them
