@@ -1,0 +1,138 @@
+<section class="mx-auto max-w-3xl px-6 py-10">
+    <div class="mb-6">
+        <a
+        routerLink="/objects"
+        class="font-medium text-blue-600 hover:text-blue-800"
+        >
+            Back to Objects
+        </a>
+    </div>
+
+    <div class="rounded-xl bg-white p-8 shadow">
+        <h1 class="text-3xl font-bold text-slate-900">
+            @if (editMode()) {
+                Edit Object
+            } @else {
+                Create Object
+            }
+        </h1>
+
+        <p class="mt-2 text-slate-600">
+            @if (editMode()) {
+                Update this object
+            } @else {
+                Add a new object
+            }
+        </p>
+
+        @if (errorMessage()) {
+            <div class="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700" role="alert">
+                {{ errorMessage() }}
+            </div>
+        }
+
+        <form
+            [formGroup]="objectForm"
+            (ngSubmit)="onSubmit()"
+            class="mt-8 space-y-6"
+        >
+            <div>
+                <label
+                    for="name"
+                    class="block font-medium text-slate-700"
+                >
+                    Name
+                </label>
+
+                <input
+                    id="name"
+                    type="text"
+                    formControlName="name"
+                    placeholder="Example: Gaming Mouse"
+                    class="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500"
+                />
+
+                @if (name.touched && name.hasError('required')) {
+                    <p class="mt-2 text-sm text-red-600">
+                        Name is required
+                    </p>
+                }
+
+                @if (name.touched && name.hasError('minlength')) {
+                    <p class="mt-2 text-sm text-red-600">
+                        Name must be at least 3 characters
+                    </p>
+                }
+            </div>
+            <div>
+                <label
+                    for="color"
+                    class="block font-medium text-slate-700"
+                >
+                    Color
+                </label>
+
+                <input
+                    id="color"
+                    type="text"
+                    formControlName="color"
+                    placeholder="Example: Black"
+                    class="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500"
+                />
+
+                @if (color.touched && color.hasError('required')) {
+                    <p class="mt-2 text-sm text-red-600">
+                        Color is required
+                    </p>
+                }
+            </div>
+            <div>
+                <label
+                    for="price"
+                    class="block font-medium text-slate-700"
+                >
+                    Price
+                </label>
+
+                <input
+                    id="price"
+                    type="number"
+                    formControlName="price"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Example: 79.99"
+                    class="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500"
+                />
+
+                @if (price.touched && price.hasError('min')) {
+                    <p class="mt-2 text-sm text-red-600">
+                        Price must be greater than $0
+                    </p>
+                }
+            </div>
+
+            <div class="flex justify-end gap-4 border-t border-slate-200 pt-6">
+                <a
+                routerLink="/objects"
+                class="rounded-lg border border-slate-300 px-5 py-2.5 font-medium text-slate-700 hover:bg-slate-50"
+                >
+                    Cancel
+                </a>
+
+                <button
+                    type="submit"
+                    [disabled]="objectForm.invalid || submitting()"
+                    class="rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+                >
+                    @if (submitting()) {
+                        Saving...
+                    } @else if (editMode()) {
+                        Update Object
+                    } @else {
+                        Create Object
+                    }
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
