@@ -1,50 +1,58 @@
 import { Routes } from '@angular/router';
-import { Home } from './home/home';
-import { ObjectList } from './objects/object-list/object-list';
-import { ObjectDetails } from './objects/object-details/object-details';
-import { ObjectForm } from './objects/object-form/object-form';
-import { NotFound } from './shared/not-found/not-found';
-import { SavedList } from './saved/saved-list/saved-list';
 
 export const routes: Routes = [
     {
         path: '',
-        component: Home,
+        loadComponent: () =>
+            import('./home/home').then(m => m.Home),
         title: 'Dashboard',
     },
     {
         path: 'objects',
-        component: ObjectList,
+        loadComponent: () =>
+            import('./objects/object-list/object-list').then(m => m.ObjectList),
         title: 'Objects',
     },
     {
         path: 'objects/:id',
-        component: ObjectDetails,
+        loadComponent: () =>
+            import('./objects/object-details/object-details').then(m => m.ObjectDetails),
         title: 'Object Details',
+        data: {
+            source: 'public'
+        }
     },
     {
         path: 'inventory/new',
-        component: ObjectForm,
+        loadComponent: () =>
+            import('./objects/object-form/object-form').then(m => m.ObjectForm),
         title: 'Create Object'
     },
     {
         path: 'inventory/:id',
-        component: ObjectDetails,
-        title: 'Inventory Details'
+        loadComponent: () =>
+            import('./objects/object-details/object-details').then(m => m.ObjectDetails),
+        title: 'Inventory Details',
+        data: {
+            source: 'inventory'
+        }
     },
     {
         path: 'inventory/:id/edit',
-        component: ObjectForm,
+        loadComponent: () =>
+            import('./objects/object-form/object-form').then(m => m.ObjectForm),
         title: 'Edit Object'
     },
     {
         path: 'saved',
-        component: SavedList,
+        loadComponent: () =>
+            import('./saved/saved-list/saved-list').then(m => m.SavedList),
         title: 'Saved Items'
     },
     {
         path: '**',
-        component: NotFound,
+        loadComponent: () =>
+            import('./shared/not-found/not-found').then(m => m.NotFound),
         title: 'Page Not Found',
     },
 ];
