@@ -1,19 +1,18 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterLink, ActivatedRoute } from '@angular/router';
+import { form, FormField, required, minLength, min } from '@angular/forms/signals';
 import { ObjectsService } from '../objects.service';
 
 @Component({
     selector: 'app-object-form',
     imports: [
-        ReactiveFormsModule,
+        FormField,
         RouterLink
     ],
     templateUrl: './object-form.html',
     styleUrl: './object-form.css'
 })
 export class ObjectForm implements OnInit {
-    private readonly formBuilder = inject(FormBuilder);
     private readonly objectsService = inject(ObjectsService);
     private readonly route = inject(ActivatedRoute);
     private readonly router = inject(Router);
@@ -25,28 +24,36 @@ export class ObjectForm implements OnInit {
 
     private objectId: string | null = null;
 
-    objectForm = this.formBuilder.nonNullable.group({
-        name: [
-            '',
-            [
-                Validators.required,
-                Validators.minLength(3)
-            ]
-        ],
-
-        color: [
-            '',
-            Validators.required
-        ],
-
-        price: [
-            0,
-            [
-                Validators.required,
-                Validators.min(0.01)
-            ]
-        ]
+    objectModel = signal({
+        name: '',
+        color: '',
+        price: 0
     });
+
+    objectForm = form(
+    this.objectModel,
+    (path) => {
+        required(path.name, {
+            message: 'Name is required'
+        });
+
+        minLength(path.name, 3, {
+            message: 'Name must be at least 3 characters'
+        });
+
+        required(path.color, {
+            message: 'Color is required'
+        });
+
+        required(path.price, {
+            message: 'Price is required'
+        });
+
+        min(path.price, 0.01, {
+            message: 'Price must be greater than $0'
+        });
+    }
+);
 
     ngOnInit(): void {
         this.objectId =
@@ -65,19 +72,21 @@ export class ObjectForm implements OnInit {
             .getInventoryObject(id)
             .subscribe({
                 next: (object) => {
-                    this.objectForm.patchValue({
-                        name: object.name,
+                    this.objectForm.name().value.set(
+                        object.name
+                    );
 
-                        color:
-                            typeof object.data?.['color'] === 'string'
-                                ? object.data['color']
-                                : '',
+                    this.objectForm.color().value.set(
+                        typeof object.data?.['color'] === 'string'
+                            ? object.data['color']
+                            : ''
+                    );
 
-                        price:
-                            typeof object.data?.['price'] === 'number'
-                                ? object.data['price']
-                                : 0
-                    });
+                    this.objectForm.price().value.set(
+                        typeof object.data?.['price'] === 'number'
+                            ? object.data['price']
+                            : 0
+                    );
 
                     this.loading.set(false);
                 },
@@ -94,21 +103,8 @@ export class ObjectForm implements OnInit {
             });
     }
 
-    get name() {
-        return this.objectForm.controls.name;
-    }
-
-    get color() {
-        return this.objectForm.controls.color;
-    }
-
-    get price() {
-        return this.objectForm.controls.price;
-    }
-
     onSubmit(): void {
-        if (this.objectForm.invalid) {
-            this.objectForm.markAllAsTouched();
+        if (this.objectForm().invalid()) {
             return;
         }
 
@@ -116,7 +112,7 @@ export class ObjectForm implements OnInit {
         this.errorMessage.set('');
 
         const formValue =
-            this.objectForm.getRawValue();
+            this.objectForm().value();
 
         const object = {
             name: formValue.name,

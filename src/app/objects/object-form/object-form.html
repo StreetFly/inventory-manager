@@ -1,8 +1,8 @@
 <section class="mx-auto max-w-3xl px-6 py-10">
     <div class="mb-6">
         <a
-        routerLink="/objects"
-        class="font-medium text-blue-600 hover:text-blue-800"
+            routerLink="/objects"
+            class="font-medium text-blue-600 hover:text-blue-800"
         >
             Back to Objects
         </a>
@@ -26,16 +26,18 @@
         </p>
 
         @if (errorMessage()) {
-            <div class="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700" role="alert">
+            <div
+                class="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700"
+                role="alert"
+            >
                 {{ errorMessage() }}
             </div>
         }
 
-        <form
-            [formGroup]="objectForm"
-            (ngSubmit)="onSubmit()"
-            class="mt-8 space-y-6"
-        >
+            <form
+                (submit)="onSubmit(); $event.preventDefault()"
+                class="mt-8 space-y-6"
+            >
             <div>
                 <label
                     for="name"
@@ -47,23 +49,26 @@
                 <input
                     id="name"
                     type="text"
-                    formControlName="name"
+                    [formField]="objectForm.name"
                     placeholder="Example: Gaming Mouse"
                     class="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500"
                 />
 
-                @if (name.touched && name.hasError('required')) {
-                    <p class="mt-2 text-sm text-red-600">
-                        Name is required
-                    </p>
-                }
-
-                @if (name.touched && name.hasError('minlength')) {
-                    <p class="mt-2 text-sm text-red-600">
-                        Name must be at least 3 characters
-                    </p>
+                @if (
+                    objectForm.name().touched() &&
+                    objectForm.name().invalid()
+                ) {
+                    @for (
+                        error of objectForm.name().errors();
+                        track error.kind
+                    ) {
+                        <p class="mt-2 text-sm text-red-600">
+                            {{ error.message }}
+                        </p>
+                    }
                 }
             </div>
+
             <div>
                 <label
                     for="color"
@@ -75,17 +80,26 @@
                 <input
                     id="color"
                     type="text"
-                    formControlName="color"
+                    [formField]="objectForm.color"
                     placeholder="Example: Black"
                     class="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500"
                 />
 
-                @if (color.touched && color.hasError('required')) {
-                    <p class="mt-2 text-sm text-red-600">
-                        Color is required
-                    </p>
+                @if (
+                    objectForm.color().touched() &&
+                    objectForm.color().invalid()
+                ) {
+                    @for (
+                        error of objectForm.color().errors();
+                        track error.kind
+                    ) {
+                        <p class="mt-2 text-sm text-red-600">
+                            {{ error.message }}
+                        </p>
+                    }
                 }
             </div>
+
             <div>
                 <label
                     for="price"
@@ -97,31 +111,38 @@
                 <input
                     id="price"
                     type="number"
-                    formControlName="price"
-                    min="0.01"
+                    [formField]="objectForm.price"
                     step="0.01"
                     placeholder="Example: 79.99"
                     class="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500"
                 />
 
-                @if (price.touched && price.hasError('min')) {
-                    <p class="mt-2 text-sm text-red-600">
-                        Price must be greater than $0
-                    </p>
+                @if (
+                    objectForm.price().touched() &&
+                    objectForm.price().invalid()
+                ) {
+                    @for (
+                        error of objectForm.price().errors();
+                        track error.kind
+                    ) {
+                        <p class="mt-2 text-sm text-red-600">
+                            {{ error.message }}
+                        </p>
+                    }
                 }
             </div>
 
             <div class="flex justify-end gap-4 border-t border-slate-200 pt-6">
                 <a
-                routerLink="/objects"
-                class="rounded-lg border border-slate-300 px-5 py-2.5 font-medium text-slate-700 hover:bg-slate-50"
+                    routerLink="/objects"
+                    class="rounded-lg border border-slate-300 px-5 py-2.5 font-medium text-slate-700 hover:bg-slate-50"
                 >
                     Cancel
                 </a>
 
                 <button
                     type="submit"
-                    [disabled]="objectForm.invalid || submitting()"
+                    [disabled]="objectForm().invalid() || submitting()"
                     class="rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
                 >
                     @if (submitting()) {
