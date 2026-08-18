@@ -20,12 +20,11 @@ export class Home implements OnInit {
     }
 
     loadStats(): void {
-        let requestsFinished = 0;
+        let publicFinished = false;
+        let inventoryFinished = false;
 
-        const finished = () => {
-            requestsFinished++;
-
-            if (requestsFinished === 2) {
+        const checkLoading = () => {
+            if (publicFinished && inventoryFinished) {
                 this.loading.set(false);
             }
         };
@@ -33,22 +32,26 @@ export class Home implements OnInit {
         this.objectsService.getPublicObjects().subscribe({
             next: (objects) => {
                 this.publicCount.set(objects.length);
-                finished();
+                publicFinished = true;
+                checkLoading();
             },
 
             error: () => {
-                finished();
+                publicFinished = true;
+                checkLoading();
             }
         });
 
         this.objectsService.getInventoryObjects().subscribe({
             next: (objects) => {
                 this.inventoryCount.set(objects.length);
-                finished();
+                inventoryFinished = true;
+                checkLoading();
             },
 
             error: () => {
-                finished();
+                inventoryFinished = true;
+                checkLoading();
             }
         });
     }
