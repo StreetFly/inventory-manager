@@ -31,7 +31,7 @@ export class ObjectDetails implements OnInit {
         }
 
         this.inventoryObject.set(
-            this.route.snapshot.url[0]?.path === 'inventory'
+            this.route.snapshot.data['source'] === 'inventory'
         );
 
         this.loadObject(id);
