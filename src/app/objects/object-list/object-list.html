@@ -96,13 +96,37 @@
                                             Save
                                         </button>
 
-                                        <button
-                                            type="button"
-                                            (click)="deleteObject(object.id)"
-                                            class="font-medium text-red-600 hover:text-red-800"
-                                        >
-                                            Delete
-                                        </button>
+                                        @if (deleteConfirmId() === object.id) {
+                                            <div class="flex items-center justify-center gap-2">
+                                                <span class="text-sm text-slate-600">
+                                                    Are you sure?
+                                                </span>
+
+                                                <button
+                                                    type="button"
+                                                    (click)="deleteObject(object.id)"
+                                                    class="font-medium text-red-600 hover:text-red-800"
+                                                >
+                                                    Yes
+                                                </button>
+
+                                                <button
+                                                    type="button"
+                                                    (click)="cancelDelete()"
+                                                    class="font-medium text-red-600 hover:text-red-800"
+                                                >
+                                                    Cancel
+                                                </button>
+                                            </div>
+                                        } @else {
+                                            <button
+                                                type="button"
+                                                (click)="confirmDelete(object.id)"
+                                                class="font-medium text-red-600 hover:text-red-800"
+                                            >
+                                                Delete
+                                            </button>
+                                        }
                                     </div>
                                 </td>
                             </tr>

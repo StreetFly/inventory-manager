@@ -23,6 +23,8 @@ export class ObjectList implements OnInit {
     publicError = signal('');
     inventoryError = signal('');
 
+    deleteConfirmId = signal<string | null>(null);
+
     ngOnInit(): void {
         this.loadPublicObjects();
         this.loadInventoryObjects();
@@ -72,29 +74,30 @@ export class ObjectList implements OnInit {
         });
     }
 
-    deleteObject(id: string): void {
-    const confirmed = window.confirm(
-        'Are you sure you want to delete this object?'
-    );
-
-    if (!confirmed) {
-        return;
+    confirmDelete(id: string): void {
+    this.deleteConfirmId.set(id);
     }
 
-    this.objectsService.deleteObject(id).subscribe({
-        next: () => {
-            this.loadInventoryObjects();
-        },
+    cancelDelete(): void {
+        this.deleteConfirmId.set(null);
+    }
 
-        error: (error) => {
-            console.error('Delete error:', error);
+    deleteObject(id: string): void {
+        this.objectsService.deleteObject(id).subscribe({
+            next: () => {
+                this.deleteConfirmId.set(null);
+                this.loadInventoryObjects();
+            },
 
-            this.inventoryError.set(
+            error: (error) => {
+                console.error('Delete error:', error);
+
+                this.inventoryError.set(
                 'Unable to delete inventory object'
-            );
-        }
-    });
-}
+                );
+            }
+        });
+    }
 
     saveObject(
         object: ApiObject,
