@@ -1,11 +1,9 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { SavedItem, SaveItemRequest } from './saved.model';
 
-@Injectable({
-    providedIn: 'root'
-})
+@Service()
 export class SavedService {
     private readonly http = inject(HttpClient);
 

@@ -1,11 +1,9 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { ApiObject, CreateObjectRequest, UpdateObjectRequest } from './object.model';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Service()
 export class ObjectsService {
     private readonly http = inject(HttpClient);
 
