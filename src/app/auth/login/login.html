@@ -1,0 +1,106 @@
+<section class="mx-auto max-w-md px-6 py-10">
+    <div class="rounded-xl bg-white p-8 shadow">
+        <h1 class="text-3xl font-bold text-slate-900">
+            Login
+        </h1>
+
+        <p class="mt-2 text-slate-600">
+            Sign in to your Inventory Manager account
+        </p>
+
+        @if (errorMessage()) {
+            <div
+                class="mt-6 rounded-lg border border-red-200 bg-red-50 p-4 text-red-700"
+                role="alert"
+            >
+                {{ errorMessage() }}
+            </div>
+        }
+
+        <form
+            (submit)="onSubmit($event)"
+            class="mt-8 space-y-6"
+        >
+            <div>
+                <label
+                    for="email"
+                    class="block font-medium text-slate-700"
+                >
+                    Email
+                </label>
+
+                <input
+                    id="email"
+                    type="email"
+                    [formField]="loginForm.email"
+                    placeholder="you@example.com"
+                    class="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500"
+                />
+
+                @if (
+                    loginForm.email().touched() &&
+                    loginForm.email().invalid()
+                ) {
+                    @for (
+                        error of loginForm.email().errors();
+                        track error.kind
+                    ) {
+                        <p class="mt-2 text-sm text-red-600">
+                            {{ error.message }}
+                        </p>
+                    }
+                }
+            </div>
+
+            <div>
+                <label
+                    for="password"
+                    class="block font-medium text-slate-700"
+                >
+                    Password
+                </label>
+
+                <input
+                    id="password"
+                    type="password"
+                    [formField]="loginForm.password"
+                    placeholder="Enter your password"
+                    class="mt-2 w-full rounded-lg border border-slate-300 px-4 py-3 outline-none focus:border-blue-500"
+                />
+
+                @if (
+                    loginForm.password().touched() &&
+                    loginForm.password().invalid()
+                ) {
+                    @for (
+                        error of loginForm.password().errors();
+                        track error.kind
+                    ) {
+                        <p class="mt-2 text-sm text-red-600">
+                            {{ error.message }}
+                        </p>
+                    }
+                }
+            </div>
+
+            <button
+                type="submit"
+                [disabled]="loginForm().invalid()"
+                class="w-full rounded-lg bg-blue-600 px-5 py-3 font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+            >
+                Login
+            </button>
+        </form>
+
+        <p class="mt-6 text-center text-slate-600">
+            Don't have an account?
+
+            <a
+                routerLink="/register"
+                class="font-medium text-blue-600 hover:text-blue-800"
+            >
+                Register
+            </a>
+        </p>
+    </div>
+</section>
