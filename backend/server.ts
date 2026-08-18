@@ -429,7 +429,7 @@ const server = http.createServer(
 
         res.setHeader(
             'Access-Control-Allow-Headers',
-            'Content-Type'
+            'Content-Type, Authorization'
         );
 
         if (req.method === 'OPTIONS') {
