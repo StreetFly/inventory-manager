@@ -28,21 +28,59 @@
                 Objects
             </a>
 
-            <a
-                routerLink="/inventory/new"
-                routerLinkActive="text-blue-300 font-semibold"
-                class="transition hover:text-blue-300"
-            >
-                Add Object
-            </a>
+            @if (authService.isLoggedIn()) {
+                <a
+                    routerLink="/inventory/new"
+                    routerLinkActive="text-blue-300 font-semibold"
+                    class="transition hover:text-blue-300"
+                >
+                    Add Object
+                </a>
 
-            <a
-                routerLink="/saved"
-                routerLinkActive="text-blue-300 font-semibold"
-                class="transition hover:text-blue-300"
-            >
-                Saved Items
-            </a>
+                <a
+                    routerLink="/saved"
+                    routerLinkActive="text-blue-300 font-semibold"
+                    class="transition hover:text-blue-300"
+                >
+                    Saved Items
+                </a>
+            }
+
+            @if (authService.isAdmin()) {
+                <a
+                    routerLink="/admin"
+                    routerLinkActive="text-blue-300 font-semibold"
+                    class="transition hover:text-blue-300"
+                >
+                    Admin Panel
+                </a>
+            }
+
+            @if (authService.isLoggedIn()) {
+                <button
+                    type="button"
+                    (click)="logout()"
+                    class="transition hover:text-blue-300"
+                >
+                    Logout
+                </button>
+            } @else {
+                <a
+                    routerLink="/login"
+                    routerLinkActive="text-blue-300 font-semibold"
+                    class="transition hover:text-blue-300"
+                >
+                    Login
+                </a>
+
+                <a
+                    routerLink="/register"
+                    routerLinkActive="text-blue-300 font-semibold"
+                    class="transition hover:text-blue-300"
+                >
+                    Register
+                </a>
+            }
         </div>
     </nav>
 </header>
